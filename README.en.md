@@ -187,13 +187,15 @@ Claude asks these in order before writing a sentence. When the answer is no, the
 | Was it verified? | Write only what was seen in the code, the configuration files, the output of a command that was run, or a document that was handed over. Commands, file paths and versions are copied from the repository, never written from memory. | "Run it with `npm run dev`." in a project that uses `pnpm` |
 | Who decided it? | What was asked and what was decided do not go in the same list. Decisions are collected separately, each with its reason. | "Show recent searches when the query is empty." placed in the requirements list |
 | Can it be read right here? | Do not point at a bare number. Write the content where the reader is. | "Edge cases follow Assumption A1." |
-| Does the reader need this sentence? | Leave out sentences where the document describes itself or says how it was written. | "This document summarizes the implementation." |
+| Does the reader need this sentence? | Leave out sentences where the document describes itself or says how it was written. Do not call the repository owner "the user", and keep who chose what in the conversation, and the state of the work, out of the document. | "This document summarizes the implementation." |
 
 In the comparison above, the second question is the one that made a difference. The sentences that the first and third questions are meant to stop did not appear in the documents even without the plugin.
 
 What could not be verified is left out of the document. Only content the document cannot do without, such as run instructions, is written, with one note in that place that it was not verified. Either way it is reported as unverified when Claude finishes, and what needs an answer is left as a question.
 
-There are two exceptions: a document that tracks what still has to be checked, such as a spec or a design document, and a document that the project's instructions say must have an "Unverified" section. There, the items to check and how to check them go in that section. It still does not state unverified content as fact, and an existing "Unverified" section is not removed. No "Unverified" section is added to any other document.
+There are two exceptions: a document that tracks what still has to be checked, such as a spec or a design document, and a document that the project's instructions say must have an "Unverified" section. There, the items to check and how to check them go in that section. It still does not state unverified content as fact, and an existing "Unverified" section is not removed. An item that has been checked moves out of that section, with the result and the date it was checked. No "Unverified" section is added to any other document.
+
+A document should read as written by the owner of the repository. Even when Claude writes it, the owner is not called "the user" or "the client"; Korean sentences are written in the first person with the subject left out. Who chose what in the conversation, and the state of the work, such as a tool that could not be reached or an answer still being waited for, go in the final report and not in the document. The document keeps the decision, its reason and the options that were not taken.
 
 A guess is not written up as a fact. When the source says "this may be caused by the cache", the document does not say "this is caused by the cache".
 
@@ -203,9 +205,9 @@ The full rules are in [`skills/sagwan/SKILL.md`](skills/sagwan/SKILL.md). The fi
 
 Three more rules apply to sentences written in Korean. They do not apply to sentences in another language such as English.
 
-- No em dash (`—`).
+- No em dash (`—`), and no hyphen (`-`) used to set off an aside in the middle of a sentence.
 - No middle dot (`·`) for listing.
-- No sentence that ends in a bare noun form such as "~함", "~됨" or "~완료". Headings and table headers are exempt.
+- No sentence that ends in a bare noun form such as "~함", "~됨", "~완료" or "~예정". Headings and table headers are exempt.
 
 ### Speech level
 
@@ -221,7 +223,9 @@ The value is either `습니다체` or `해요체`. When the file cannot be read 
 
 ## Where the rules apply
 
-The README, documents under `docs/`, changelogs, commit messages and pull request descriptions. They do not apply to Claude's replies in the conversation or to code.
+The README, documents under `docs/`, changelogs, commit messages and pull request descriptions, and project instruction files written for agents, such as `CLAUDE.md`. They do not apply to code.
+
+In Claude's replies in the conversation, only the four questions and the rules that protect content apply, such as not raising the level of certainty. The speech level and the shape of sentences in replies are not covered.
 
 ## What the automatic check covers and misses
 
@@ -277,6 +281,7 @@ The plugin asks the same of an AI. Write what was seen, and add nothing.
 - In the library experiment, the descriptive sentences in the documents were not checked against the code one by one.
 - The small model leaving needed content out of the document has not been fixed.
 - The "Unverified" section exception and the wider number-reference patterns were added after the comparison, and the comparison was not run again with them.
+- The wider scope (project instruction files and replies in the conversation) and the rules on how the repository owner is named, on the conversation and the state of the work, and on hyphens as asides were added in 0.2.0. The comparison was not run with them.
 - The hook was seen to print the four questions when a subagent starts, but whether that text actually reaches the subagent was not checked.
 - Agents other than Claude Code are not supported.
 
