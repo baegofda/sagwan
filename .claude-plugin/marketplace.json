@@ -1,0 +1,14 @@
+{
+  "name": "sagwan",
+  "owner": {
+    "name": "baegofda",
+    "url": "https://github.com/baegofda"
+  },
+  "plugins": [
+    {
+      "name": "sagwan",
+      "description": "확인한 것만 적는 문서 작성 규칙과 한국어 문서 점검",
+      "source": "./"
+    }
+  ]
+}
